@@ -281,4 +281,63 @@ Flight::route('POST /reserver', function (): void {
     }
 });
 
+Flight::route('POST /annuler/@id', function (int $id): void {
+    $db = Base::ouvrir();
+    $jour = jourDuFormulaire();
+
+    $stmt = $db->prepare('SELECT * FROM reservation WHERE id = :id');
+    $stmt->execute([':id' => $id]);
+    $reservation = $stmt->fetch();
+    if ($reservation === false) {
+        page([
+            'jour' => $jour,
+            'message' => ['type' => 'erreur', 'texte' => 'Reservation inconnue.'],
+        ]);
+        return;
+    }
+
+    if ((string) $reservation['statut'] === 'ANNULEE') {
+        page([
+            'jour' => $jour,
+            'message' => ['type' => 'erreur', 'texte' => 'Reservation deja annulee.'],
+        ]);
+        return;
+    }
+
+    if ($jour >= (string) $reservation['depart']) {
+        page([
+            'jour' => $jour,
+            'message' => ['type' => 'erreur', 'texte' => 'Annulation refusee : sejour termine.'],
+        ]);
+        return;
+    }
+
+    $calcul = Annulation::calculer(
+        (string) $reservation['arrivee'],
+        $jour,
+        (int) $reservation['net'],
+        (int) $reservation['verse']
+    );
+
+    $maj = $db->prepare(
+        "UPDATE reservation
+         SET statut = 'ANNULEE', penalite = :penalite, remboursement = :remboursement, date_annulation = :date_annulation
+         WHERE id = :id"
+    );
+    $maj->execute([
+        ':penalite' => $calcul['penalite'],
+        ':remboursement' => $calcul['remboursement'],
+        ':date_annulation' => $jour,
+        ':id' => $id,
+    ]);
+
+    page([
+        'jour' => $jour,
+        'message' => [
+            'type' => 'ok',
+            'texte' => 'Reservation annulee. Penalite : ' . number_format($calcul['penalite'], 0, ',', ' ') . ' Ar. Remboursement : ' . number_format($calcul['remboursement'], 0, ',', ' ') . ' Ar. Reste du : ' . number_format($calcul['resteDu'], 0, ',', ' ') . ' Ar.',
+        ],
+    ]);
+});
+
 Flight::start();

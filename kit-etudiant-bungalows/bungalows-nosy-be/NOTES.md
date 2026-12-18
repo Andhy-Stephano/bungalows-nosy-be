@@ -7,9 +7,9 @@
 
 | Niveau | Personne A | Personne B |
 |---|---|---|
-| 1 | Validation des dates, capacité, durée et adulte (R1, R3, R4), route POST /devis, jeux d'essai 1 à 8 | |
-| 2 | Saisons, prix d'une nuit, séjour minimal (R5 à R7), complétion de POST /devis et affichage du devis, jeux d'essai de prix | |
-| 3 | Annulation (R13, R14), route POST /annuler/@id, jeux d'essai d'annulation, table de décision | |
+| 1 | Validation des dates, capacité, durée et adulte (R1, R3, R4), route POST /devis, jeux d'essai 1 à 8 | Disponibilite (R2) avec requete SQL unique (conflits CONFIRMEE + fermetures), parametre pour ignorer une reservation, explication du chevauchement, jeux d'essai 9 a 15, Q2 |
+| 2 | Saisons, prix d'une nuit, séjour minimal (R5 à R7), complétion de POST /devis et affichage du devis, jeux d'essai de prix | Remises (R8 a R10), taxe de sejour et acompte (R11, R12), jeux d'essai B a G, Q4 |
+| 3 | Annulation (R13, R14), route POST /annuler/@id, jeux d'essai d'annulation, table de décision | Reservation transactionnelle (R15, BEGIN IMMEDIATE), route POST /reserver, concurrence.php, jeux d'essai reservation/concurrence, Q6 |
 
 ## Architecture choisie
 
@@ -28,7 +28,7 @@ Classes créées dans `src/` et rôle de chacune (une ligne par classe).
 
 | N° | Exigence | Cas limite | Décision prise | Comment vérifié |
 |---|---|---|---|---|
-| 1 | | | | |
+| 1 | | | | Disponibilite (R2) avec requete SQL unique (conflits CONFIRMEE + fermetures), parametre pour ignorer une reservation, explication du chevauchement, jeux d'essai 9 a 15, Q2 |
 
 ## Table de décision de l'annulation
 

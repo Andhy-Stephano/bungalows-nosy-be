@@ -5,7 +5,12 @@ declare(strict_types=1);
 require __DIR__ . '/../vendor/autoload.php';
 
 use Bungalows\Base;
+use Bungalows\Dates;
 use Bungalows\Disponibilite;
+use Bungalows\Facture;
+use Bungalows\Remise;
+use Bungalows\Saison;
+use Bungalows\Tarif;
 use Bungalows\Validation;
 
 Flight::set('flight.views.path', __DIR__ . '/../app/views');
@@ -58,7 +63,6 @@ Flight::route('POST /devis', function (): void {
     $db = Base::ouvrir();
     $s = demande();
     $jour = jourDuFormulaire();
-    $erreurs = [];
 
     $erreursDates = Validation::verifierDates($s['arrivee'], $s['depart'], $jour);
     if ($erreursDates !== []) {
@@ -71,8 +75,8 @@ Flight::route('POST /devis', function (): void {
     }
 
     $erreurs = array_merge(
-        $erreurs,
-        Validation::verifierDureeEtAdultes($s['arrivee'], $s['depart'], $s['adultes'])
+        Validation::verifierDureeEtAdultes($s['arrivee'], $s['depart'], $s['adultes']),
+        []
     );
 
     $stmt = $db->prepare('SELECT * FROM bungalow WHERE id = :id');
@@ -87,13 +91,7 @@ Flight::route('POST /devis', function (): void {
         );
     }
 
-    if ($erreurs === [] && $bungalow !== false) {
-        if (!Disponibilite::estLibre($db, (int) $bungalow['id'], $s['arrivee'], $s['depart'])) {
-            $erreurs[] = 'Bungalow indisponible sur cette période (réservation confirmée ou fermeture).';
-        }
-    }
-
-    if ($erreurs !== []) {
+    if ($erreurs !== [] || $bungalow === false) {
         page([
             'saisie' => $s,
             'jour' => $jour,
@@ -102,16 +100,75 @@ Flight::route('POST /devis', function (): void {
         return;
     }
 
+    $nuits = Dates::nuits($s['arrivee'], $s['depart']);
+    $erreursNiveau1Et2 = [];
+
+    $min = Tarif::sejourMinimal($nuits);
+    if (count($nuits) < $min) {
+        $erreursNiveau1Et2[] = 'Séjour trop court : minimum ' . $min . ' nuit(s) pour cette période.';
+    }
+
+    if (!Disponibilite::estLibre($db, (int) $bungalow['id'], $s['arrivee'], $s['depart'])) {
+        $erreursNiveau1Et2[] = 'Bungalow indisponible sur cette période (réservation confirmée ou fermeture).';
+    }
+
+    if ($erreursNiveau1Et2 !== []) {
+        page([
+            'saisie' => $s,
+            'jour' => $jour,
+            'resultat' => ['erreurs' => $erreursNiveau1Et2, 'lignes' => [], 'detail' => [], 'reservable' => false],
+        ]);
+        return;
+    }
+
+    $calcul = Tarif::calculerNuits((int) $bungalow['prix_base'], $nuits);
+    $sousTotal = $calcul['sousTotal'];
+    $nbNuits = count($nuits);
+
+    $hauteSaison = false;
+    foreach ($nuits as $nuit) {
+        if (Saison::estHaute($nuit)) {
+            $hauteSaison = true;
+            break;
+        }
+    }
+
+    $nbSejours = Remise::nombreSejoursTermines($db, $s['email'], $jour);
+    $remiseLongue = Remise::longueDuree($nbNuits);
+    $remiseFidelite = Remise::pourcentageFidelite($nbSejours, $hauteSaison);
+    $remise = Remise::choisir($sousTotal, $remiseLongue, $remiseFidelite);
+
+    $net = $sousTotal - $remise['montant'];
+    $taxe = Facture::taxeSejour($s['adultes'], $nbNuits);
+    $total = $net + $taxe;
+    $acompte = Facture::acompte($net, $s['arrivee'], $jour);
+
+    $libelleRemise = 'aucune';
+    if ($remise['type'] !== 'aucune') {
+        $nom = $remise['type'] === 'longue_duree' ? 'longue durée' : 'fidélité';
+        $libelleRemise = $nom . ' (' . $remise['pourcentage'] . ' %)';
+    }
+
+    $lignes = [
+        ['Nombre de nuits', $nbNuits],
+        ['Sous-total', $sousTotal],
+        ['Remise', $libelleRemise . ($remise['montant'] > 0 ? ' : -' . $remise['montant'] . ' Ar' : '')],
+        ['Net (hors taxe)', $net],
+        ['Taxe de séjour', $taxe],
+        ['Total', $total],
+        ['Acompte à verser', $acompte],
+    ];
+
     page([
         'saisie' => $s,
         'jour' => $jour,
         'resultat' => [
             'erreurs' => [],
-            'lignes' => [['Demande', 'acceptable (niveau 1)']],
-            'detail' => [],
+            'lignes' => $lignes,
+            'detail' => $calcul['detail'],
             'reservable' => false,
         ],
-        'message' => ['type' => 'ok', 'texte' => 'Demande acceptable.'],
+        'message' => ['type' => 'ok', 'texte' => 'Devis calculé.'],
     ]);
 });
 

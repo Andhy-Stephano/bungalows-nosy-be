@@ -16,7 +16,7 @@ Messages de commit : phrase courte en français, à l'infinitif ou au nom.
 
 | N° | Date et heure | Niveau | Tâche réalisée | Hash du commit | Jeu d'essai vérifié | Remarque |
 |---|---|---|---|---|---|---|
-| 1 | 18/12 (à compléter) | 0 | Création de mes journaux (journal de bord + journal IA) |  | - | J'ai préparé mes fichiers de suivi personnel pour le TP |
+| 1 | 18/12 (à compléter) | 0 | Création de mes journaux (journal de bord + journal IA) | `ab017c9` | - | J'ai préparé mes fichiers de suivi personnel pour le TP |
 | 2 |  |  |  |  |  |  |
 | 3 |  |  |  |  |  |  |
 | 4 |  |  |  |  |  |  |

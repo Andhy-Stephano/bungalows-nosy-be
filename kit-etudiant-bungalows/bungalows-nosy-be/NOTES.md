@@ -35,3 +35,26 @@ Classes créées dans `src/` et rôle de chacune (une ligne par classe).
 ## Bogue le plus instructif
 
 Cinq lignes : le symptôme, la cause, la correction.
+
+## Chevauchement de périodes (R2) - explication (Midera)
+
+On considère deux périodes : la période demandée [arrivee, depart) et une période existante [debut, fin).
+Le départ est exclu (c'est le jour où le client part, la nuit n'est pas occupée).
+
+Il y a conflit quand les deux périodes se croisent :
+- conflit si `arrivee < fin` ET `debut < depart`
+
+Les 4 cas de chevauchement (conflit) :
+
+| Cas | Situation | arrivee < fin ? | debut < depart ? | Conflit |
+|---|---|---|---|---|
+| 1 | La demande commence avant et finit pendant l'existant | oui | oui | oui |
+| 2 | La demande commence pendant et finit après l'existant | oui | oui | oui |
+| 3 | La demande englobe entièrement l'existant | oui | oui | oui |
+| 4 | La demande est à l'intérieur de l'existant | oui | oui | oui |
+
+Cas limite important (pas de conflit) :
+- Si le départ existant est égal à l'arrivée demandée (`fin == arrivee`), alors `arrivee < fin` est faux => pas de conflit.
+  C'est normal : le client part le matin, l'autre peut arriver le même jour.
+
+Conclusion : on utilise bien `<` (strict) et pas `<=`.

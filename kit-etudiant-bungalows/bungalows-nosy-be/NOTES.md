@@ -30,7 +30,7 @@ Classes créées dans `src/` et rôle de chacune (une ligne par classe).
 ## Réponses aux questions
 
 1. 
-2. 
+2. (Midera) La disponibilité doit accepter une arrivée le jour d'un départ parce que le jour de départ n'est pas une nuit occupée : le client libère le bungalow le matin. Exemple réel : un client quitte le Ylang le 14 janvier au matin, un autre client peut arriver le 14 janvier l'après-midi pour la nuit suivante. C'est pour cela qu'on utilise < et pas <=.
 
 ## Bogue le plus instructif
 

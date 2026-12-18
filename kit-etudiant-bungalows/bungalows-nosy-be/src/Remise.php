@@ -60,4 +60,38 @@ final class Remise
         }
         return 0;
     }
+
+    /**
+     * R10 - Choisit la remise à appliquer (non cumul).
+     * La plus forte gagne. En cas d'égalité, la remise de longue durée est retenue.
+     * Montant arrondi à l'ariary le plus proche (0,5 vers le haut), en entiers.
+     */
+    public static function choisir(int $sousTotal, int $pourcentageLongueDuree, int $pourcentageFidelite): array
+    {
+        if ($pourcentageFidelite > $pourcentageLongueDuree) {
+            $type = 'fidelite';
+            $pourcentage = $pourcentageFidelite;
+        } elseif ($pourcentageLongueDuree > 0) {
+            $type = 'longue_duree';
+            $pourcentage = $pourcentageLongueDuree;
+        } elseif ($pourcentageFidelite > 0) {
+            // égalité à 0 impossible ici, mais garde-fou
+            $type = 'fidelite';
+            $pourcentage = $pourcentageFidelite;
+        } else {
+            return [
+                'type' => 'aucune',
+                'pourcentage' => 0,
+                'montant' => 0,
+            ];
+        }
+
+        $montant = intdiv($sousTotal * $pourcentage + 50, 100);
+
+        return [
+            'type' => $type,
+            'pourcentage' => $pourcentage,
+            'montant' => $montant,
+        ];
+    }
 }

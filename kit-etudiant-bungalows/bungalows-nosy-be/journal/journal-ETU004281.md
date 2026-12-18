@@ -22,6 +22,7 @@ Messages de commit : phrase courte en français, à l'infinitif ou au nom.
 | 4 | 18/12 (a completer) | 1 | Reponse Q2 dans NOTES + verification des jeux d'essai 9 a 15 (disponibilite/fermeture) |  | Cas 9-15 verifies en PHP (refus/acceptes attendus) + option ignorer reservation testee | Verification faite avec script PHP sur les donnees seed |
 | 5 | 18/12 (a completer) | 2 | Ajout de la remise de longue duree (R8) |  | 7 nuits => 10%, 14 nuits => 15%, 6 nuits => 0% | Verification rapide par calcul mental + lecture du code |
 | 6 | 18/12 (a completer) | 2 | Ajout de la remise de fidelite (R9) |  | Faly=5 sejours=>8%, Rakoto=2=>5%, inconnu=0, email avec espaces/majuscules OK | Test PHP sur base seed (jour 2026-12-18) |
+| 7 | 18/12 (a completer) | 2 | Ajout du non-cumul des remises (R10) |  | Cas C (longue duree gagne), D/D2 (fidelite), E (aucune), F (15%) | Test PHP sur exemples du TP |
 
 ## Relectures croisées
 

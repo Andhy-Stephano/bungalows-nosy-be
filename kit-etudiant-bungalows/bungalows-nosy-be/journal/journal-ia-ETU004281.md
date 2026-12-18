@@ -21,6 +21,7 @@ L'usage d'un assistant IA est autorisé, à condition de le déclarer dans ce jo
 | 5 | (a completer) | Deepseek | Coder la remise de fidelite R9 (Midera) : comptage sejours termines + pourcentage | Modifiee | J'ai verifie le critere depart <= jour, CONFIRMEE seulement, email normalise (TRIM/LOWER) et HS non applicable | Test PHP seed: Faly 5 sejours 8%, Rakoto 2 sejours 5%, email avec espaces/majuscules OK |  |
 | 6 | (a completer) | Deepseek | Coder le choix de remise R10 (non-cumul, egalite => longue duree, arrondi entier) | Modifiee | J'ai verifie la regle d'egalite et l'arrondi avec intdiv(...+50,100) | Test PHP sur cas C/D/D2/E/F du TP |  |
 | 7 | (a completer) | Deepseek | Coder la taxe de sejour R11 et l'acompte R12 dans une classe Facture | Modifiee | J'ai verifie les regles: taxe sur 7 premieres nuits/adulte seulement, acompte 30% arrondi au millier superieur, net entier si arrivee < 7 jours | Test PHP sur exemples A,B,D,F,G,H du TP |  |
+| 8 | (a completer) | Deepseek | Rediger Q4 et verifier les cas B-G cote Midera (remises/taxe/acompte) | Modifiee | J'ai reformule Q4 avec mes mots et verifie les calculs sur les exemples du TP | Script PHP (B-G) : resultats conformes aux valeurs attendues |  |
 
 ## Bilan personnel (trois à cinq lignes)
 

@@ -23,7 +23,8 @@ L'usage d'un assistant IA est autorisé, à condition de le déclarer dans ce jo
 | 7 | 14h | Deepseek | Coder la taxe de sejour R11 et l'acompte R12 dans une classe Facture | Modifiee | J'ai verifie les regles: taxe sur 7 premieres nuits/adulte seulement, acompte 30% arrondi au millier superieur, net entier si arrivee < 7 jours | Test PHP sur exemples A,B,D,F,G,H du TP |  |
 | 8 | 14h15 | Deepseek | Rediger Q4 et verifier les cas B-G cote Midera (remises/taxe/acompte) | Modifiee | J'ai reformule Q4 avec mes mots et verifie les calculs sur les exemples du TP | Script PHP (B-G) : resultats conformes aux valeurs attendues |  |
 | 9 | 14h23 | Deepseek | Coder R15 (reservation transactionnelle BEGIN IMMEDIATE, COMMIT/ROLLBACK) | Modifiee | J'ai verifie que la dispo est controlee dans la transaction et que le ROLLBACK se fait en cas d'erreur | Test PHP memoire: 1ere insertion OK, 2e refusee, 1 seule ligne en base |  |
-| 10 | (a completer) | OpenCode / Iceman Free | Ajouter la route POST /reserver (Midera) en reutilisant les controles et Reservation::enregistrer | Modifiee | J'ai garde la logique de recalcul (controles + devis) puis enregistrement du net/taxe/acompte verse; pas touche a /devis d'Andhy | Verification syntaxe php -l |  |
+| 10 | (a completer) | Deepseek | Ajouter la route POST /reserver (Midera) en reutilisant les controles et Reservation::enregistrer | Modifiee | J'ai garde la logique de recalcul (controles + devis) puis enregistrement du net/taxe/acompte verse; pas touche a /devis d'Andhy | Verification syntaxe php -l |  |
+| 11 | (a completer) | Deepseek | Ecrire concurrence.php pour montrer double reservation sans verrou et refus avec BEGIN IMMEDIATE | Modifiee | J'ai corrige le script (fermeture connexions/fichiers) et verifie le resultat attendu | Execution php concurrence.php (cas a=2 lignes, cas b=1 ligne + busy) |  |
 
 ## Bilan personnel (trois à cinq lignes)
 

@@ -28,6 +28,7 @@ Messages de commit : phrase courte en français, à l'infinitif ou au nom.
 | 10 | 18/12 (a completer) | 3 | Ajout de la reservation transactionnelle (R15) |  | Insertion OK puis double reservation refusee (transaction) | Test PHP en memoire (BEGIN IMMEDIATE + ROLLBACK) |
 | 11 | 18/12 (a completer) | 3 | Ajout de la route POST /reserver (recalcul + enregistrement) |  | Verification syntaxe PHP + appel de Reservation::enregistrer | php -l sur index.php et Reservation.php |
 | 12 | 18/12 (a completer) | 3 | Ajout du script concurrence.php (preuve R15) |  | (a) 2 reservations inserees sans verrou, (b) 2e refusée avec BEGIN IMMEDIATE | Execution php concurrence.php |
+| 13 | 18/12 (a completer) | 3 | Reponse Q6 + verification tests reservation/fidelite (Midera) |  | Double reservation refusee; sejour annule/futur ignore dans compteur fidelite | Test PHP (Reservation + Remise) |
 
 ## Relectures croisées
 

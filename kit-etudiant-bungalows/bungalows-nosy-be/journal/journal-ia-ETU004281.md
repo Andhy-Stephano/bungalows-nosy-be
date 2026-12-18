@@ -25,6 +25,7 @@ L'usage d'un assistant IA est autorisé, à condition de le déclarer dans ce jo
 | 9 | 14h23 | Deepseek | Coder R15 (reservation transactionnelle BEGIN IMMEDIATE, COMMIT/ROLLBACK) | Modifiee | J'ai verifie que la dispo est controlee dans la transaction et que le ROLLBACK se fait en cas d'erreur | Test PHP memoire: 1ere insertion OK, 2e refusee, 1 seule ligne en base |  |
 | 10 | (a completer) | Deepseek | Ajouter la route POST /reserver (Midera) en reutilisant les controles et Reservation::enregistrer | Modifiee | J'ai garde la logique de recalcul (controles + devis) puis enregistrement du net/taxe/acompte verse; pas touche a /devis d'Andhy | Verification syntaxe php -l |  |
 | 11 | (a completer) | Deepseek | Ecrire concurrence.php pour montrer double reservation sans verrou et refus avec BEGIN IMMEDIATE | Modifiee | J'ai corrige le script (fermeture connexions/fichiers) et verifie le resultat attendu | Execution php concurrence.php (cas a=2 lignes, cas b=1 ligne + busy) |  |
+| 12 | (a completer) | deepseek | Rediger Q6 et verifier les tests reservation/fidelite (double reservation, annule/futur ignore) | Modifiee | J'ai formule Q6 avec 2 informations perdues concretes (paiement/compta et trace annulation) | Test PHP: 2e reservation refusee, annule/futur non comptes |  |
 
 ## Bilan personnel (trois à cinq lignes)
 

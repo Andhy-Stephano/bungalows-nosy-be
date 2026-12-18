@@ -16,7 +16,8 @@ L'usage d'un assistant IA est autorisé, à condition de le déclarer dans ce jo
 |---|---|---|---|---|---|---|---|
 | 1 | (à compléter) | Deepseek | M'aider à organiser mes étapes (Midera, personne B) et à préparer mes journaux .md sans toucher aux tâches d'Andhy | Modifiée | J'ai vérifié que mon nom/numéro sont corrects et j'ajuste le texte avec mes propres mots avant le commit | Vérification manuelle des consignes du TP et du contenu des fichiers | `ab017c9` |
 | 2 | (à compléter) |Deepseek | Préparer la classe Disponibilite (R2) avec une seule requête SQL et un paramètre pour ignorer une réservation | Modifiée | J'ai relu la condition de chevauchement (`<` et pas `<=`) et vérifié que les fermetures sont aussi comptées | Vérification par lecture du code + test PHP rapide sur les données seed |  |  |
-| 3 | (a completer) | OpenCode / Iceman Free | M'aider a verifier les cas 9-15 (disponibilite/fermeture) et a rediger la reponse Q2 | Modifiee | J'ai reformule Q2 avec mes mots et verifie la condition de chevauchement | Test PHP sur les donnees seed (cas 9-15 + option ignorer reservation) |  |
+| 3 | (a completer) |Deepseek   | M'aider a verifier les cas 9-15 (disponibilite/fermeture) et a rediger la reponse Q2 | Modifiee | J'ai reformule Q2 avec mes mots et verifie la condition de chevauchement | Test PHP sur les donnees seed (cas 9-15 + option ignorer reservation) |  |
+| 4 | (a completer) | OpenCode / Iceman Free | Coder la remise de longue duree R8 (Midera) dans une classe Remise | Modifiee | J'ai verifie les seuils (7 nuits=10%, 14 nuits=15%) avec les exemples du TP | Verification par lecture + test mental (6/7/14 nuits) |  |
 
 ## Bilan personnel (trois à cinq lignes)
 

@@ -7,13 +7,22 @@
 
 | Niveau | Personne A | Personne B |
 |---|---|---|
-| 1 | | |
-| 2 | | |
-| 3 | | |
+| 1 | Validation des dates, capacité, durée et adulte (R1, R3, R4), route POST /devis, jeux d'essai 1 à 8 | |
+| 2 | Saisons, prix d'une nuit, séjour minimal (R5 à R7), complétion de POST /devis et affichage du devis, jeux d'essai de prix | |
+| 3 | Annulation (R13, R14), route POST /annuler/@id, jeux d'essai d'annulation, table de décision | |
 
 ## Architecture choisie
 
 Classes créées dans `src/` et rôle de chacune (une ligne par classe).
+
+- `Dates.php` : outils de dates fournis (lecture stricte AAAA-MM-JJ, écart en jours, liste des nuits).
+- `Base.php` : connexion SQLite fournie.
+- `Validation.php` : contrôles de la demande (R1, R3, R4) : dates valides, capacité, durée, au moins un adulte.
+- `Disponibilite.php` : vérification des conflits de période (R2) par requête SQL paramétrée.
+- `Saison.php` : calcul du coefficient de saison d'une nuit (R5).
+- `Tarif.php` : prix d'une nuit, sous-total, séjour minimal, taxe et acompte (R6, R7, R11, R12).
+- `Remise.php` : calcul des remises et choix de la plus forte (R8 à R10).
+- `Annulation.php` : calcul de la pénalité, du remboursement et du reste dû (R13, R14).
 
 ## Cas limites repérés (au moins 5)
 
@@ -35,13 +44,14 @@ Classes créées dans `src/` et rôle de chacune (une ligne par classe).
 ## Bogue le plus instructif
 
 Cinq lignes : le symptôme, la cause, la correction.
+Cinq lignes : le sympt├┤me, la cause, la correction.
 
-## Chevauchement de périodes (R2) - explication (Midera)
+## Chevauchement de p├®riodes (R2) - explication (Midera)
 
-On considère deux périodes : la période demandée [arrivee, depart) et une période existante [debut, fin).
-Le départ est exclu (c'est le jour où le client part, la nuit n'est pas occupée).
+On consid├¿re deux p├®riodes : la p├®riode demand├®e [arrivee, depart) et une p├®riode existante [debut, fin).
+Le d├®part est exclu (c'est le jour o├╣ le client part, la nuit n'est pas occup├®e).
 
-Il y a conflit quand les deux périodes se croisent :
+Il y a conflit quand les deux p├®riodes se croisent :
 - conflit si `arrivee < fin` ET `debut < depart`
 
 Les 4 cas de chevauchement (conflit) :
@@ -49,12 +59,12 @@ Les 4 cas de chevauchement (conflit) :
 | Cas | Situation | arrivee < fin ? | debut < depart ? | Conflit |
 |---|---|---|---|---|
 | 1 | La demande commence avant et finit pendant l'existant | oui | oui | oui |
-| 2 | La demande commence pendant et finit après l'existant | oui | oui | oui |
-| 3 | La demande englobe entièrement l'existant | oui | oui | oui |
-| 4 | La demande est à l'intérieur de l'existant | oui | oui | oui |
+| 2 | La demande commence pendant et finit apr├¿s l'existant | oui | oui | oui |
+| 3 | La demande englobe enti├¿rement l'existant | oui | oui | oui |
+| 4 | La demande est ├á l'int├®rieur de l'existant | oui | oui | oui |
 
 Cas limite important (pas de conflit) :
-- Si le départ existant est égal à l'arrivée demandée (`fin == arrivee`), alors `arrivee < fin` est faux => pas de conflit.
-  C'est normal : le client part le matin, l'autre peut arriver le même jour.
+- Si le d├®part existant est ├®gal ├á l'arriv├®e demand├®e (`fin == arrivee`), alors `arrivee < fin` est faux => pas de conflit.
+  C'est normal : le client part le matin, l'autre peut arriver le m├¬me jour.
 
 Conclusion : on utilise bien `<` (strict) et pas `<=`.

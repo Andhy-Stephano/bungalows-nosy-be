@@ -10,7 +10,7 @@
 |---|---|---|---|---|---|---|
 | 0 | *(exemple)* 18/12 10h50 | 1 | Contrôle de capacité (R3) | `a1b2c3d` | Vanille 2/5 : refus | Oubli de l'arrondi supérieur, corrigé |
 | 1 | 18/12 | 0 | Création de mes journaux | `bc3fe15` | Fichiers journal-ETU004276.md et journal-ia-ETU004276.md présents dans journal/ | Modèles copiés, structure conservée |
-| 2 | 18/12 | 1 | Contrôles de validation R1 R3 R4 |  | php -l + tests php -r (date invalide, passé, capacité 2+5, durée 31 nuits, 0 adulte) | Création de src/Validation.php |
+| 2 | 18/12 | 1 | Contrôles de validation R1 R3 R4 | `cf39b58` | php -l + tests php -r (date invalide, passé, capacité 2+5, durée 31 nuits, 0 adulte) | Création de src/Validation.php |
 | 3 | | | | | | |
 
 ## Relectures croisées

@@ -9,6 +9,7 @@ use Bungalows\Dates;
 use Bungalows\Disponibilite;
 use Bungalows\Facture;
 use Bungalows\Remise;
+use Bungalows\Reservation;
 use Bungalows\Saison;
 use Bungalows\Tarif;
 use Bungalows\Validation;
@@ -170,6 +171,114 @@ Flight::route('POST /devis', function (): void {
         ],
         'message' => ['type' => 'ok', 'texte' => 'Devis calculé.'],
     ]);
+});
+
+Flight::route('POST /reserver', function (): void {
+    $db = Base::ouvrir();
+    $s = demande();
+    $jour = jourDuFormulaire();
+
+    $erreursDates = Validation::verifierDates($s['arrivee'], $s['depart'], $jour);
+    if ($erreursDates !== []) {
+        page([
+            'saisie' => $s,
+            'jour' => $jour,
+            'resultat' => ['erreurs' => $erreursDates, 'lignes' => [], 'detail' => [], 'reservable' => false],
+        ]);
+        return;
+    }
+
+    $erreurs = Validation::verifierDureeEtAdultes($s['arrivee'], $s['depart'], $s['adultes']);
+
+    $stmt = $db->prepare('SELECT * FROM bungalow WHERE id = :id');
+    $stmt->execute([':id' => $s['id_bungalow']]);
+    $bungalow = $stmt->fetch();
+    if ($bungalow === false) {
+        $erreurs[] = 'Bungalow introuvable.';
+    } else {
+        $erreurs = array_merge(
+            $erreurs,
+            Validation::verifierCapacite($s['adultes'], $s['enfants'], (int) $bungalow['capacite'])
+        );
+    }
+
+    if ($erreurs !== [] || $bungalow === false) {
+        page([
+            'saisie' => $s,
+            'jour' => $jour,
+            'resultat' => ['erreurs' => $erreurs, 'lignes' => [], 'detail' => [], 'reservable' => false],
+        ]);
+        return;
+    }
+
+    $nuits = Dates::nuits($s['arrivee'], $s['depart']);
+    $erreursNiveau1Et2 = [];
+
+    $min = Tarif::sejourMinimal($nuits);
+    if (count($nuits) < $min) {
+        $erreursNiveau1Et2[] = 'SAcjour trop court : minimum ' . $min . ' nuit(s) pour cette pAcriode.';
+    }
+
+    if (!Disponibilite::estLibre($db, (int) $bungalow['id'], $s['arrivee'], $s['depart'])) {
+        $erreursNiveau1Et2[] = 'Bungalow indisponible sur cette pAcriode (rAcservation confirmAce ou fermeture).';
+    }
+
+    if ($erreursNiveau1Et2 !== []) {
+        page([
+            'saisie' => $s,
+            'jour' => $jour,
+            'resultat' => ['erreurs' => $erreursNiveau1Et2, 'lignes' => [], 'detail' => [], 'reservable' => false],
+        ]);
+        return;
+    }
+
+    $calcul = Tarif::calculerNuits((int) $bungalow['prix_base'], $nuits);
+    $sousTotal = $calcul['sousTotal'];
+    $nbNuits = count($nuits);
+
+    $hauteSaison = false;
+    foreach ($nuits as $nuit) {
+        if (Saison::estHaute($nuit)) {
+            $hauteSaison = true;
+            break;
+        }
+    }
+
+    $nbSejours = Remise::nombreSejoursTermines($db, $s['email'], $jour);
+    $remiseLongue = Remise::longueDuree($nbNuits);
+    $remiseFidelite = Remise::pourcentageFidelite($nbSejours, $hauteSaison);
+    $remise = Remise::choisir($sousTotal, $remiseLongue, $remiseFidelite);
+
+    $net = $sousTotal - $remise['montant'];
+    $taxe = Facture::taxeSejour($s['adultes'], $nbNuits);
+    $acompte = Facture::acompte($net, $s['arrivee'], $jour);
+
+    try {
+        $id = Reservation::enregistrer($db, [
+            'id_bungalow' => (int) $bungalow['id'],
+            'nom_client' => $s['nom_client'],
+            'email' => $s['email'],
+            'arrivee' => $s['arrivee'],
+            'depart' => $s['depart'],
+            'adultes' => $s['adultes'],
+            'enfants' => $s['enfants'],
+            'net' => $net,
+            'taxe' => $taxe,
+            'verse' => $acompte,
+            'jour' => $jour,
+        ]);
+        page([
+            'jour' => $jour,
+            'message' => ['type' => 'ok', 'texte' => 'RAcservation enregistrAce (nA� ' . $id . '). Acompte versAc : ' . number_format($acompte, 0, ',', ' ') . ' Ar.'],
+        ]);
+    } catch (Throwable $e) {
+        page([
+            'saisie' => $s,
+            'jour' => $jour,
+            'resultat' => ['erreurs' => [$e->getMessage()], 'lignes' => [], 'detail' => [], 'reservable' => false],
+            'message' => ['type' => 'erreur', 'texte' => 'RAcservation refusAce.'],
+        ]);
+    }
 });
 
 Flight::start();

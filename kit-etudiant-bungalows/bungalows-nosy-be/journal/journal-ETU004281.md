@@ -17,8 +17,8 @@ Messages de commit : phrase courte en français, à l'infinitif ou au nom.
 | N° | Date et heure | Niveau | Tâche réalisée | Hash du commit | Jeu d'essai vérifié | Remarque |
 |---|---|---|---|---|---|---|
 | 1 | 18/12 (à compléter) | 0 | Création de mes journaux (journal de bord + journal IA) | `ab017c9` | - | J'ai préparé mes fichiers de suivi personnel pour le TP |
-| 2 |  |  |  |  |  |  |
-| 3 |  |  |  |  |  |  |
+| 2 | 18/12 (à compléter) | 0 | Ajout de l'explication du chevauchement dans NOTES.md + mise à jour hash journal |  | - | J'ai expliqué la règle de chevauchement (R2) avec le cas départ=arrivée |
+| 3 | 18/12 (à compléter) | 1 | Ajout de la requête de disponibilité (R2) + paramètre pour ignorer une réservation |  | Test manuel PHP (conflit réservation / pas de conflit / fermeture / ignore réservation) | Une seule requête SQL avec paramètres liés, compte CONFIRMEE + fermetures |
 | 4 |  |  |  |  |  |  |
 | 5 |  |  |  |  |  |  |
 

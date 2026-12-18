@@ -15,7 +15,7 @@ L'usage d'un assistant IA est autorisé, à condition de le déclarer dans ce jo
 | N° | Heure | Outil et modèle | Demande (résumé en une phrase) | Réponse : gardée, modifiée ou rejetée | Vos modifications | Vérification faite (jeu d'essai, relecture) | Hash du commit |
 |---|---|---|---|---|---|---|---|
 | 1 | (à compléter) | OpenCode / Iceman Free | M'aider à organiser mes étapes (Midera, personne B) et à préparer mes journaux .md sans toucher aux tâches d'Andhy | Modifiée | J'ai vérifié que mon nom/numéro sont corrects et j'ajuste le texte avec mes propres mots avant le commit | Vérification manuelle des consignes du TP et du contenu des fichiers | `ab017c9` |
-| 2 |  |  |  |  |  |  |  |
+| 2 | (à compléter) | OpenCode / Iceman Free | Préparer la classe Disponibilite (R2) avec une seule requête SQL et un paramètre pour ignorer une réservation | Modifiée | J'ai relu la condition de chevauchement (`<` et pas `<=`) et vérifié que les fermetures sont aussi comptées | Vérification par lecture du code + test PHP rapide sur les données seed |  |  |
 
 ## Bilan personnel (trois à cinq lignes)
 

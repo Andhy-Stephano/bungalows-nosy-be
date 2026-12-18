@@ -17,6 +17,7 @@
 | 6 | 15h40 | Claude | J'ai demandé comment écrire la route POST /annuler/@id avec les refus (inconnue, déjà annulée, séjour terminé) | Gardée en partie | J'ai repris la structure de route puis j'ai ajouté moi-même les contrôles et l'appel à Annulation::calculer | php -l sur public/index.php + relecture des cas R13/R14 | `0b3d70d` |
 | 7 | 16h00 | DeepSeek | J'ai demandé de m'aider à relire mes fichiers .md (journal, NOTES) pour vérifier ce qui manquait | Gardée en partie | J'ai fait des copier-coller de bouts de fichiers pour comparer, puis j'ai complété les lignes manquantes moi-même | Relecture manuelle de NOTES.md et des deux journaux | `0154e89` |
 | 8 | 16h10 | DeepSeek | J'ai demandé comment présenter la table de décision d'annulation (R13/R14) dans NOTES.md | Gardée en partie | J'ai copié un exemple de tableau puis j'ai rempli moi-même les seuils normaux et doublés en haute saison | Vérification avec les exemples Rakoto (14j/7j/5j) et l'exemple haute saison du sujet | `0154e89` |
+| 9 | 16h20 | Claude | J'ai demandé de vérifier pourquoi mon import Annulation manquait dans index.php | Gardée | J'ai ajouté le `use` manquant puis j'ai relancé un php -l pour confirmer | php -l public/index.php => No syntax errors | `8343bee` |
 
 ## Bilan personnel (trois à cinq lignes)
 

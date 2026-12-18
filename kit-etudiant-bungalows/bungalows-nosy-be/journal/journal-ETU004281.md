@@ -20,7 +20,7 @@ Messages de commit : phrase courte en français, à l'infinitif ou au nom.
 | 2 | 18/12 (à compléter) | 0 | Ajout de l'explication du chevauchement dans NOTES.md + mise à jour hash journal |  | - | J'ai expliqué la règle de chevauchement (R2) avec le cas départ=arrivée |
 | 3 | 18/12 (à compléter) | 1 | Ajout de la requête de disponibilité (R2) + paramètre pour ignorer une réservation |  | Test manuel PHP (conflit réservation / pas de conflit / fermeture / ignore réservation) | Une seule requête SQL avec paramètres liés, compte CONFIRMEE + fermetures |
 | 4 | 18/12 (a completer) | 1 | Reponse Q2 dans NOTES + verification des jeux d'essai 9 a 15 (disponibilite/fermeture) |  | Cas 9-15 verifies en PHP (refus/acceptes attendus) + option ignorer reservation testee | Verification faite avec script PHP sur les donnees seed |
-| 5 |  |  |  |  |  |  |
+| 5 | 18/12 (a completer) | 2 | Ajout de la remise de longue duree (R8) |  | 7 nuits => 10%, 14 nuits => 15%, 6 nuits => 0% | Verification rapide par calcul mental + lecture du code |
 
 ## Relectures croisées
 

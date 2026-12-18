@@ -15,7 +15,7 @@
 | 4 | 14h05 | DeepSeek | J'ai demandé comment compléter la route POST /devis et brancher Remise/Facture | Gardée en partie | J'ai copié une base de structure puis j'ai adapté les noms de variables et les contrôles moi-même | php -l sur index.php + calcul manuel sous-total 1332000 (7 nuits 08-15/02) | `50b6f89` |
 | 5 | 15h10 | DeepSeek | J'ai demandé comment organiser le calcul de pénalité d'annulation (R13/R14) | Gardée en partie | J'ai repris la logique des paliers puis j'ai codé moi-même la méthode et les tests | php -r : Rakoto 14j/7j/5j => 0 / 136800 / 319200 | `7d6b041` |
 | 6 | 15h40 | Claude | J'ai demandé comment écrire la route POST /annuler/@id avec les refus (inconnue, déjà annulée, séjour terminé) | Gardée en partie | J'ai repris la structure de route puis j'ai ajouté moi-même les contrôles et l'appel à Annulation::calculer | php -l sur public/index.php + relecture des cas R13/R14 | `0b3d70d` |
-| 7 | 16h00 | DeepSeek | J'ai demandé de m'aider à relire mes fichiers .md (journal, NOTES) pour vérifier ce qui manquait | Gardée en partie | J'ai fait des copier-coller de bouts de fichiers pour comparer, puis j'ai complété les lignes manquantes moi-même | Relecture manuelle de NOTES.md et des deux journaux | (ce commit) |
+| 7 | 16h00 | DeepSeek | J'ai demandé de m'aider à relire mes fichiers .md (journal, NOTES) pour vérifier ce qui manquait | Gardée en partie | J'ai fait des copier-coller de bouts de fichiers pour comparer, puis j'ai complété les lignes manquantes moi-même | Relecture manuelle de NOTES.md et des deux journaux | 0154e89 |
 
 ## Bilan personnel (trois à cinq lignes)
 

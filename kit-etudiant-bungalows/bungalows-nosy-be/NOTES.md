@@ -43,6 +43,8 @@ Classes créées dans `src/` et rôle de chacune (une ligne par classe).
 
 4. (Midera) Dans l'exemple F, la taxe est 28 000 Ar car la taxe de séjour (R11) est de 2 000 Ar par adulte et par nuit, comptée seulement sur les 7 premières nuits. Les enfants ne paient pas la taxe. F concerne 2 adultes pour 14 nuits : 2 000 x 2 x 7 = 28 000 Ar (et non 2 000 x 2 x 14).
 
+6. (Midera) Supprimer la ligne avec DELETE serait une erreur car on perdrait l'historique de la réservation. Par exemple on perdrait : (1) les informations de paiement (net, taxe, acompte versé, pénalité/remboursement) utiles pour la comptabilité, et (2) la trace de l'annulation (dates, client, bungalow, motif/statut) qui sert à prouver ce qui s'est passé en cas de litige.
+
 ## Bogue le plus instructif
 
 Cinq lignes : le symptôme, la cause, la correction.

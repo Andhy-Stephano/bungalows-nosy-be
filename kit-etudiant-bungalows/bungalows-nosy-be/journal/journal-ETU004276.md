@@ -17,7 +17,7 @@
 | 6 | 18/12 14h50 | 2 | Calcul pénalité annulation (R13/R14) | `7d6b041` | php -r : Rakoto 14j/7j/5j => 0 / 136800 / 319200 | src/Annulation.php |
 | 7 | 18/12 15h30 | 0 | Mise à jour du journal IA (DeepSeek/Claude) | `b5da3fd` | Relecture du fichier + structure conservée | PR #17 mergée |
 | 8 | 18/12 15h45 | 3 | Route POST /annuler/@id (R13/R14) | `0b3d70d` | php -l index.php | Contrôles inconnue/déjà annulée/séjour terminé |
-| 9 | 18/12 16h00 | 3 | Complétion NOTES/journaux (relectures, tags) | (ce commit) | Relecture NOTES + journaux + routes présentes | Finalisation des fichiers .md |
+| 9 | 18/12 16h00 | 3 | Complétion NOTES/journaux (relectures, tags) | 0154e89 | Relecture NOTES + journaux + routes présentes | Finalisation des fichiers .md |
 
 ## Relectures croisées
 

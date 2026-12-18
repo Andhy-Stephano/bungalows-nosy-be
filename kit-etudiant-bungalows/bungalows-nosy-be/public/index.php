@@ -13,6 +13,7 @@ use Bungalows\Reservation;
 use Bungalows\Saison;
 use Bungalows\Tarif;
 use Bungalows\Validation;
+use Bungalows\Annulation;
 
 Flight::set('flight.views.path', __DIR__ . '/../app/views');
 

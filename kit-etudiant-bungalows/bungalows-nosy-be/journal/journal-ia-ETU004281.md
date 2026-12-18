@@ -1,0 +1,29 @@
+# Journal d'usage de l'IA individuel
+
+**Nom et prénom :** RABEMANANJATO Midera Nieferana
+**Numéro étudiant :** ETU004281
+**Binôme avec :** RANDRIALALATIANA Andhy Stephano (ETU004276)
+
+## Règle
+
+L'usage d'un assistant IA est autorisé, à condition de le déclarer dans ce journal. Je reste responsable du code livré : je dois pouvoir l'expliquer et le modifier en séance.
+
+À déclarer : chaque échange qui a influencé le code, les jeux d'essai, la table de décision, les notes ou les réponses aux questions (une ligne par échange important).
+
+## Journal
+
+| N° | Heure | Outil et modèle | Demande (résumé en une phrase) | Réponse : gardée, modifiée ou rejetée | Vos modifications | Vérification faite (jeu d'essai, relecture) | Hash du commit |
+|---|---|---|---|---|---|---|---|
+| 1 | (à compléter) | OpenCode / Iceman Free | M'aider à organiser mes étapes (Midera, personne B) et à préparer mes journaux .md sans toucher aux tâches d'Andhy | Modifiée | J'ai vérifié que mon nom/numéro sont corrects et j'ajuste le texte avec mes propres mots avant le commit | Vérification manuelle des consignes du TP et du contenu des fichiers |  |
+| 2 |  |  |  |  |  |  |  |
+
+## Bilan personnel (trois à cinq lignes)
+
+1. Un cas où l'IA s'est trompée, et comment je l'ai repéré :
+2. Une chose comprise grâce à elle :
+3. Une règle (R1 à R15) que je sais maintenant expliquer sans elle :
+
+## Déclaration
+
+- [ ] Ce journal est complet : tous les usages de l'IA qui ont influencé mon travail y figurent.
+- [ ] Je peux expliquer l'ensemble du code livré.

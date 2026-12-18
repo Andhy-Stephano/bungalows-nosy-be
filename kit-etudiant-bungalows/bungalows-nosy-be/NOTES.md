@@ -41,6 +41,8 @@ Classes créées dans `src/` et rôle de chacune (une ligne par classe).
 1. 
 2. (Midera) La disponibilité doit accepter une arrivée le jour d'un départ parce que le jour de départ n'est pas une nuit occupée : le client libère le bungalow le matin. Exemple réel : un client quitte le Ylang le 14 janvier au matin, un autre client peut arriver le 14 janvier l'après-midi pour la nuit suivante. C'est pour cela qu'on utilise < et pas <=.
 
+4. (Midera) Dans l'exemple F, la taxe est 28 000 Ar car la taxe de séjour (R11) est de 2 000 Ar par adulte et par nuit, comptée seulement sur les 7 premières nuits. Les enfants ne paient pas la taxe. F concerne 2 adultes pour 14 nuits : 2 000 x 2 x 7 = 28 000 Ar (et non 2 000 x 2 x 14).
+
 ## Bogue le plus instructif
 
 Cinq lignes : le symptôme, la cause, la correction.

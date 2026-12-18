@@ -24,6 +24,7 @@ Messages de commit : phrase courte en français, à l'infinitif ou au nom.
 | 6 | 18/12 (a completer) | 2 | Ajout de la remise de fidelite (R9) |  | Faly=5 sejours=>8%, Rakoto=2=>5%, inconnu=0, email avec espaces/majuscules OK | Test PHP sur base seed (jour 2026-12-18) |
 | 7 | 18/12 (a completer) | 2 | Ajout du non-cumul des remises (R10) |  | Cas C (longue duree gagne), D/D2 (fidelite), E (aucune), F (15%) | Test PHP sur exemples du TP |
 | 8 | 18/12 (a completer) | 2 | Ajout de la taxe de sejour et de l'acompte (R11, R12) |  | Exemples A,B,D,F,G,H (taxe + acompte) conformes au TP | Test PHP sur exemples du TP |
+| 9 | 18/12 (a completer) | 2 | Reponse Q4 + verification des jeux d'essai B-G (partie Midera: remises/taxe/acompte) |  | B,C,D,D2,E,F,G conformes cote remises/taxe/acompte | Script PHP de verification (seed) |
 
 ## Relectures croisées
 

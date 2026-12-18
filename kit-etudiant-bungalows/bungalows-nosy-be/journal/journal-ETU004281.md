@@ -26,6 +26,7 @@ Messages de commit : phrase courte en français, à l'infinitif ou au nom.
 | 8 | 18/12 (a completer) | 2 | Ajout de la taxe de sejour et de l'acompte (R11, R12) |  | Exemples A,B,D,F,G,H (taxe + acompte) conformes au TP | Test PHP sur exemples du TP |
 | 9 | 18/12 (a completer) | 2 | Reponse Q4 + verification des jeux d'essai B-G (partie Midera: remises/taxe/acompte) |  | B,C,D,D2,E,F,G conformes cote remises/taxe/acompte | Script PHP de verification (seed) |
 | 10 | 18/12 (a completer) | 3 | Ajout de la reservation transactionnelle (R15) |  | Insertion OK puis double reservation refusee (transaction) | Test PHP en memoire (BEGIN IMMEDIATE + ROLLBACK) |
+| 11 | 18/12 (a completer) | 3 | Ajout de la route POST /reserver (recalcul + enregistrement) |  | Verification syntaxe PHP + appel de Reservation::enregistrer | php -l sur index.php et Reservation.php |
 
 ## Relectures croisées
 

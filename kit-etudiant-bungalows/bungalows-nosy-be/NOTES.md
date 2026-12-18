@@ -28,7 +28,9 @@ Classes créées dans `src/` et rôle de chacune (une ligne par classe).
 
 | N° | Exigence | Cas limite | Décision prise | Comment vérifié |
 |---|---|---|---|---|
-| 1 | | | | Disponibilite (R2) avec requete SQL unique (conflits CONFIRMEE + fermetures), parametre pour ignorer une reservation, explication du chevauchement, jeux d'essai 9 a 15, Q2 |
+| 1 | R2 | Arrivee le jour d'un depart (fin == arrivee) | Pas de conflit (on accepte), car le jour de depart n'est pas une nuit occupee | Test PHP + cas 12 (Ylang 16->18 janvier 2027 accepte) |
+| 2 | R9 | Email client avec espaces/majuscules differentes | Normaliser avec TRIM + LOWER pour reconnaitre le meme client | Test PHP seed: '  FALY@EXEMPLE.MG  ' => 5 sejours |
+| 3 | R15 | Deux reservations identiques en meme temps sur le meme bungalow | Transaction BEGIN IMMEDIATE + verification dispo dans la transaction => 2e refusee, ROLLBACK | Test PHP memoire + concurrence.php (cas b) |
 
 ## Table de décision de l'annulation
 
@@ -47,7 +49,10 @@ Classes créées dans `src/` et rôle de chacune (une ligne par classe).
 
 ## Bogue le plus instructif
 
-Cinq lignes : le symptôme, la cause, la correction.
+Bogue (Midera) - concurrence.php :
+- Symptome : erreur "table bungalow already exists" lors du cas (b) du script.
+- Cause : les connexions SQLite du cas (a) etaient encore ouvertes, donc le fichier .sqlite restait verrouille sous Windows et la recreation de base echouait.
+- Correction : fermer les connexions (unset) et utiliser un fichier de test separe pour le cas (b) avant de recreer la base.
 Cinq lignes : le sympt├┤me, la cause, la correction.
 
 ## Chevauchement de p├®riodes (R2) - explication (Midera)

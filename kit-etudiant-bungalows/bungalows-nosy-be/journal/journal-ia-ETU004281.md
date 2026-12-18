@@ -27,13 +27,13 @@ L'usage d'un assistant IA est autorisé, à condition de le déclarer dans ce jo
 | 11 | (a completer) | Deepseek | Ecrire concurrence.php pour montrer double reservation sans verrou et refus avec BEGIN IMMEDIATE | Modifiee | J'ai corrige le script (fermeture connexions/fichiers) et verifie le resultat attendu | Execution php concurrence.php (cas a=2 lignes, cas b=1 ligne + busy) |  |
 | 12 | (a completer) | deepseek | Rediger Q6 et verifier les tests reservation/fidelite (double reservation, annule/futur ignore) | Modifiee | J'ai formule Q6 avec 2 informations perdues concretes (paiement/compta et trace annulation) | Test PHP: 2e reservation refusee, annule/futur non comptes |  |
 
-## Bilan personnel (trois à cinq lignes)
+## Bilan personnel (trois a cinq lignes)
 
-1. Un cas où l'IA s'est trompée, et comment je l'ai repéré :
-2. Une chose comprise grâce à elle :
-3. Une règle (R1 à R15) que je sais maintenant expliquer sans elle :
+1. Un cas ou l'IA s'est trompee, et comment je l'ai repere : elle a propose une commande PowerShell/Python qui a casse les variables PHP (, ) dans concurrence.php. Je l'ai vu grace a l'erreur de syntaxe PHP, puis j'ai reecrit le script correctement.
+2. Une chose comprise grace a elle : le role de BEGIN IMMEDIATE pour bloquer les autres ecritures pendant la verification de disponibilite et eviter la double reservation.
+3. Une regle (R1 a R15) que je sais maintenant expliquer sans elle : R2, car on detecte un chevauchement avec arrivee < fin et debut < depart, donc un depart le meme jour qu'une arrivee ne bloque pas.
 
-## Déclaration
+## Declaration
 
-- [ ] Ce journal est complet : tous les usages de l'IA qui ont influencé mon travail y figurent.
-- [ ] Je peux expliquer l'ensemble du code livré.
+- [x] Ce journal est complet : tous les usages de l'IA qui ont influence mon travail y figurent.
+- [x] Je peux expliquer l'ensemble du code livre.

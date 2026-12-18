@@ -19,6 +19,7 @@ L'usage d'un assistant IA est autorisé, à condition de le déclarer dans ce jo
 | 3 | (a completer) |Deepseek   | M'aider a verifier les cas 9-15 (disponibilite/fermeture) et a rediger la reponse Q2 | Modifiee | J'ai reformule Q2 avec mes mots et verifie la condition de chevauchement | Test PHP sur les donnees seed (cas 9-15 + option ignorer reservation) |  |
 | 4 | (a completer) | Deepseek | Coder la remise de longue duree R8 (Midera) dans une classe Remise | Modifiee | J'ai verifie les seuils (7 nuits=10%, 14 nuits=15%) avec les exemples du TP | Verification par lecture + test mental (6/7/14 nuits) |  |
 | 5 | (a completer) | Deepseek | Coder la remise de fidelite R9 (Midera) : comptage sejours termines + pourcentage | Modifiee | J'ai verifie le critere depart <= jour, CONFIRMEE seulement, email normalise (TRIM/LOWER) et HS non applicable | Test PHP seed: Faly 5 sejours 8%, Rakoto 2 sejours 5%, email avec espaces/majuscules OK |  |
+| 6 | (a completer) | OpenCode / Iceman Free | Coder le choix de remise R10 (non-cumul, egalite => longue duree, arrondi entier) | Modifiee | J'ai verifie la regle d'egalite et l'arrondi avec intdiv(...+50,100) | Test PHP sur cas C/D/D2/E/F du TP |  |
 
 ## Bilan personnel (trois à cinq lignes)
 
